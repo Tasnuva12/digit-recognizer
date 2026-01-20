@@ -1,0 +1,43 @@
+.canvas-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.canvas-container h2 {
+  color: white;
+  font-size: 24px;
+  margin: 0;
+}
+
+.drawing-canvas {
+  background-color: white;
+  border: 4px solid #333;
+  border-radius: 8px;
+  cursor: crosshair;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+}
+.clear-button {
+  padding: 12px 30px;
+  font-size: 16px;
+  font-weight: bold;
+  color: white;
+  background-color: #e74c3c;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.clear-button:hover {
+  background-color: #c0392b;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0, 0, 0, 0.3);
+}
+
+.clear-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
