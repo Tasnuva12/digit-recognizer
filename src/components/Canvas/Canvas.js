@@ -6,8 +6,14 @@ function Canvas({onCanvasReady}) {
   const [isDrawing, setIsDrawing] = useState(false);
 
   useEffect(() => {
-    if(canvasRef.current &&  onCanvasReady){
-        onCanvasReady(canvasRef.current);
+     const canvas = canvasRef.current;
+    if(canvas){
+       const ctx = canvas.getContext("2d");
+       ctx.fillStyle = "white";
+       ctx.fillRect(0, 0, canvas.width, canvas.height);
+       if(onCanvasReady){
+         onCanvasReady(canvas);
+       }
     }
   },[onCanvasReady]);
 
@@ -61,6 +67,7 @@ function Canvas({onCanvasReady}) {
    const clearCanvas = () => {
      const canvas = canvasRef.current;
      const ctx = canvas.getContext("2d");
+     ctx.fillStyle = "white";
      ctx.clearRect(0, 0, canvas.width, canvas.height);
    };
 

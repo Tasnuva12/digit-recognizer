@@ -12,6 +12,20 @@ export const loadModel = async () => {
       console.log("Loading model...");
       model = await tf.loadLayersModel("/model/model.json");
       console.log("Model loaded successfully!");
+
+      // 🔍 CHECK: Print what the model expects
+      console.log("=== MODEL INFO ===");
+      console.log("Expected input shape:", model.inputs[0].shape);
+      console.log("Expected output shape:", model.outputs[0].shape);
+
+      // 🔍 CHECK: Test with blank image
+      console.log("=== TESTING WITH BLANK IMAGE ===");
+      const testInput = tf.zeros([1, 28, 28, 1]);
+      const testOutput = model.predict(testInput);
+      const testPredictions = await testOutput.data();
+      console.log("Blank image predictions:", testPredictions);
+      testInput.dispose();
+      testOutput.dispose();
     }
     return model;
   } catch (error) {
@@ -50,27 +64,30 @@ export const preprocessCanvas = (canvas) => {
  */
 export const predictDigit = async (canvas) => {
   try {
-    // Ensure model is loaded
     if (!model) {
       await loadModel();
     }
 
-    // Preprocess the canvas
     const tensor = preprocessCanvas(canvas);
 
-    // Make prediction
-    const predictions = model.predict(tensor);
+    // 🔍 DEBUG: Check tensor values
+    console.log("Tensor shape:", tensor.shape);
+    const minVal = await tf.min(tensor).data();
+    const maxVal = await tf.max(tensor).data();
+    console.log("Tensor min:", minVal[0], "max:", maxVal[0]);
 
-    // Get probabilities as array
+    const predictions = model.predict(tensor);
     const probArray = await predictions.data();
 
-    // Find digit with highest probability
-    const predictedDigit = probArray.indexOf(Math.max(...probArray));
+    // 🔍 DEBUG: Show ALL predictions
+    console.log("=== All Predictions ===");
+    for (let i = 0; i < 10; i++) {
+      console.log(`Digit ${i}: ${(probArray[i] * 100).toFixed(2)}%`);
+    }
 
-    // Get confidence percentage
+    const predictedDigit = probArray.indexOf(Math.max(...probArray));
     const confidence = Math.max(...probArray) * 100;
 
-    // Clean up tensors to free memory
     tensor.dispose();
     predictions.dispose();
 
